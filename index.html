@@ -88,7 +88,6 @@
     /* New Date Field: Adjust 'top' and 'left' to match your certificate line */
     #session-date {
       top: 455px;
-      left: 100px;
       width: 240px;
       font-family: 'Montserrat', sans-serif;
       font-size: 18px;
@@ -115,6 +114,7 @@
     <div id="participant-name" class="field"></div>
     <div id="session-name" class="field"></div>
     <div id="session-date" class="field"></div>
+    <div id="duration-name" class="field"></div>
     <div id="cc-name" class="field"></div>
   </div>
 
@@ -125,11 +125,13 @@
     const lname = urlParams.get('lname') || '';
     const session = urlParams.get('session') || '';
     const date = urlParams.get('date') || '';
+    const duration = urlParams.get('duration') || '';
     const cc = urlParams.get('cc') || '';
 
     // Put text onto the certificate
     document.getElementById('participant-name').textContent = `${fname} ${lname}`.trim();
     document.getElementById('session-date').textContent = date;
+    document.getElementById('duration-name').textContent = `${duration} minutes`;
     document.getElementById('cc-name').textContent = cc;
 
     const sessionEl = document.getElementById('session-name');
@@ -147,7 +149,7 @@
       const element = document.getElementById('certificate');
       const opt = {
         margin:       0,
-        filename:     `Certificate_${fname}_${lname}.pdf`.replace(/\s+/g, '_'),
+        filename:     `Certificate_${fname}_${lname}_${session}.pdf`.replace(/\s+/g, '_'),
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 2, useCORS: true },
         jsPDF:        { unit: 'px', format: [800, 600], orientation: 'landscape' }
