@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <title>Certificate of Completion</title>
   <!-- Google Fonts -->
-  <link href="<link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Hurricane&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">"
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@400;700&family=Hurricane&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
   
   <!-- PDF Generation Script -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -132,6 +134,33 @@
   </div>
 
   <script>
+   // Wait until Google Fonts finish loading before displaying & auto-shrinking
+    document.fonts.ready.then(() => {
+      const nameEl = document.getElementById('participant-name');
+      nameEl.textContent = `${fname} ${lname}`.trim();
+      let nameFontSize = 56;
+      while ((nameEl.scrollWidth > nameEl.clientWidth || nameEl.scrollHeight > nameEl.clientHeight) && nameFontSize > 24) {
+        nameFontSize--;
+        nameEl.style.fontSize = nameFontSize + 'px';
+      }
+
+      const ccEl = document.getElementById('cc-name');
+      ccEl.textContent = cc;
+      let ccFontSize = 32;
+      while ((ccEl.scrollHeight > ccEl.clientHeight || ccEl.scrollWidth > ccEl.clientWidth) && ccFontSize > 14) {
+        ccFontSize--;
+        ccEl.style.fontSize = ccFontSize + 'px';
+      }
+
+      const sessionEl = document.getElementById('session-name');
+      sessionEl.textContent = session;
+      let fontSize = 24;
+      while (sessionEl.scrollHeight > sessionEl.clientHeight && fontSize > 12) {
+        fontSize--;
+        sessionEl.style.fontSize = fontSize + 'px';
+      }
+    });
+    
     // Read the query variables sent from Cvent
     const urlParams = new URLSearchParams(window.location.search);
     const fname = urlParams.get('fname') || '';
