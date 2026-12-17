@@ -133,8 +133,24 @@
     <div id="cc-name" class="field"></div>
   </div>
 
-  <script>
-   // Wait until Google Fonts finish loading before displaying & auto-shrinking
+  <script>    
+    // Read the query variables sent from Cvent
+    const urlParams = new URLSearchParams(window.location.search);
+    const fname = urlParams.get('fname') || '';
+    const lname = urlParams.get('lname') || '';
+    const session = urlParams.get('session') || '';
+    const date = urlParams.get('date') || '';
+    const duration = urlParams.get('duration') || '';
+    const cc = urlParams.get('cc') || '';
+
+    // Put text onto the certificate
+    document.getElementById('session-date').textContent = date;
+    document.getElementById('duration-name').textContent = `${duration} minutes`;
+
+    const nameEl = document.getElementById('participant-name');
+    nameEl.textContent = `${fname} ${lname}`.trim();
+
+  // Wait until Google Fonts finish loading before displaying & auto-shrinking
     document.fonts.ready.then(() => {
       const nameEl = document.getElementById('participant-name');
       nameEl.textContent = `${fname} ${lname}`.trim();
@@ -160,49 +176,6 @@
         sessionEl.style.fontSize = fontSize + 'px';
       }
     });
-    
-    // Read the query variables sent from Cvent
-    const urlParams = new URLSearchParams(window.location.search);
-    const fname = urlParams.get('fname') || '';
-    const lname = urlParams.get('lname') || '';
-    const session = urlParams.get('session') || '';
-    const date = urlParams.get('date') || '';
-    const duration = urlParams.get('duration') || '';
-    const cc = urlParams.get('cc') || '';
-
-    // Put text onto the certificate
-    document.getElementById('session-date').textContent = date;
-    document.getElementById('duration-name').textContent = `${duration} minutes`;
-
-    const nameEl = document.getElementById('participant-name');
-    nameEl.textContent = `${fname} ${lname}`.trim();
-
-    // Auto-shrink font size if the participant's name is too wide/tall for the box
-    let nameFontSize = 56;
-    while ((nameEl.scrollWidth > nameEl.clientWidth || nameEl.scrollHeight > nameEl.clientHeight) && nameFontSize > 24) {
-      nameFontSize--;
-      nameEl.style.fontSize = nameFontSize + 'px';
-    }
-    
-    const sessionEl = document.getElementById('session-name');
-    sessionEl.textContent = session;
-
-    // Auto-shrink font size if the session title is too tall for the box
-    let fontSize = 24;
-    while (sessionEl.scrollHeight > sessionEl.clientHeight && fontSize > 12) {
-      fontSize--;
-      sessionEl.style.fontSize = fontSize + 'px';
-    }
-
-    const ccEl = document.getElementById('cc-name');
-    ccEl.textContent = cc;
-
-    // Auto-shrink font size if the CC name is too wide/tall for the box
-    let ccFontSize = 28;
-    while ((ccEl.scrollHeight > ccEl.clientHeight || ccEl.scrollWidth > ccEl.clientWidth) && ccFontSize > 14) {
-      ccFontSize--;
-      ccEl.style.fontSize = ccFontSize + 'px';
-    }
 
     // Turn certificate element into a downloadable PDF file
     function downloadPDF() {
