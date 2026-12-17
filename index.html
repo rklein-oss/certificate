@@ -85,7 +85,7 @@
       font-size: 18px;
     }
     
- #duration-name {
+   #duration-name {
       top: 350px;
       width: 100%;
       font-family: 'Montserrat', sans-serif;
@@ -93,13 +93,20 @@
       font-size: 18px;
     }
     
+    /* Community Coordinator Box: Centered right above "Community Coordinator" */
     #cc-name {
-      top: 450px;
-      left: 440px;
-      width: 260px;
+      top: 365px;           /* Lines up with Orna Siegel & Sasha Kopp Hass */
+      left: 504px;          /* Centers the 200px box at ~604px (above the label) */
+      width: 200px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: 'Caveat', cursive;
       font-size: 28px;
+      line-height: 1.0;
     }
+    
   </style>
 </head>
 <body>
@@ -142,6 +149,16 @@
     while (sessionEl.scrollHeight > sessionEl.clientHeight && fontSize > 12) {
       fontSize--;
       sessionEl.style.fontSize = fontSize + 'px';
+    }
+
+    const ccEl = document.getElementById('cc-name');
+    ccEl.textContent = cc;
+
+    // Auto-shrink font size if the CC name is too wide/tall for the box
+    let ccFontSize = 28;
+    while ((ccEl.scrollHeight > ccEl.clientHeight || ccEl.scrollWidth > ccEl.clientWidth) && ccFontSize > 14) {
+      ccFontSize--;
+      ccEl.style.fontSize = ccFontSize + 'px';
     }
 
     // Turn certificate element into a downloadable PDF file
