@@ -52,36 +52,45 @@
 
     .field {
       position: absolute;
-      width: 100%;
-      text-anchor: middle;
       text-align: center;
       color: #000000;
     }
 
     #participant-name {
-      top: 210px;
+      top: 220px;
+      width: 100%;
       font-family: 'Caveat', cursive;
       font-size: 48px;
     }
 
+    /* Updated Session Name Box: Keeps text inside margins & vertically centered */
     #session-name {
-      top: 310px;
+      top: 300px;
+      left: 100px;          /* Keeps text 100px away from left edge */
+      width: 600px;         /* Constrains width so text wraps neatly */
+      height: 65px;         /* Fixed ceiling/floor so it can't bleed downward */
+      display: flex;
+      align-items: center;  /* Centers vertically inside the box */
+      justify-content: center;
       font-family: 'Montserrat', sans-serif;
       font-weight: bold;
       font-size: 24px;
+      line-height: 1.15;
     }
 
-    #duration-name {
-      top: 340px;
+    /* New Date Field: Adjust 'top' and 'left' to match your certificate line */
+    #session-date {
+      top: 455px;
+      left: 100px;
+      width: 240px;
       font-family: 'Montserrat', sans-serif;
-      font-weight: bold;
       font-size: 18px;
     }
 
     #cc-name {
-      top: 430px;
-      left: 400px;
-      width: 400px;
+      top: 450px;
+      left: 440px;
+      width: 260px;
       font-family: 'Caveat', cursive;
       font-size: 28px;
     }
@@ -98,7 +107,7 @@
     
     <div id="participant-name" class="field"></div>
     <div id="session-name" class="field"></div>
-    <div id="duration-name" class="field"></div>
+    <div id="session-date" class="field"></div>
     <div id="cc-name" class="field"></div>
   </div>
 
@@ -108,21 +117,30 @@
     const fname = urlParams.get('fname') || '';
     const lname = urlParams.get('lname') || '';
     const session = urlParams.get('session') || '';
-    const duration = urlParams.get('duration') || '';
+    const date = urlParams.get('date') || '';
     const cc = urlParams.get('cc') || '';
 
     // Put text onto the certificate
     document.getElementById('participant-name').textContent = `${fname} ${lname}`.trim();
-    document.getElementById('session-name').textContent = session;
-    document.getElementById('duration-name').textContent = duration;
+    document.getElementById('session-date').textContent = date;
     document.getElementById('cc-name').textContent = cc;
+
+    const sessionEl = document.getElementById('session-name');
+    sessionEl.textContent = session;
+
+    // Auto-shrink font size if the session title is too tall for the box
+    let fontSize = 24;
+    while (sessionEl.scrollHeight > sessionEl.clientHeight && fontSize > 12) {
+      fontSize--;
+      sessionEl.style.fontSize = fontSize + 'px';
+    }
 
     // Turn certificate element into a downloadable PDF file
     function downloadPDF() {
       const element = document.getElementById('certificate');
       const opt = {
         margin:       0,
-        filename:     `Certificate_${session}_${fname}_${lname}.pdf`.replace(/\s+/g, '_'),
+        filename:     `Certificate_${fname}_${lname}.pdf`.replace(/\s+/g, '_'),
         image:        { type: 'jpeg', quality: 0.98 },
         html2canvas:  { scale: 2, useCORS: true },
         jsPDF:        { unit: 'px', format: [800, 600], orientation: 'landscape' }
