@@ -142,11 +142,19 @@
     const cc = urlParams.get('cc') || '';
 
     // Put text onto the certificate
-    document.getElementById('participant-name').textContent = `${fname} ${lname}`.trim();
     document.getElementById('session-date').textContent = date;
     document.getElementById('duration-name').textContent = `${duration} minutes`;
-    document.getElementById('cc-name').textContent = cc;
 
+    const nameEl = document.getElementById('participant-name');
+    nameEl.textContent = `${fname} ${lname}`.trim();
+
+    // Auto-shrink font size if the participant's name is too wide/tall for the box
+    let nameFontSize = 56;
+    while ((nameEl.scrollWidth > nameEl.clientWidth || nameEl.scrollHeight > nameEl.clientHeight) && nameFontSize > 24) {
+      nameFontSize--;
+      nameEl.style.fontSize = nameFontSize + 'px';
+    }
+    
     const sessionEl = document.getElementById('session-name');
     sessionEl.textContent = session;
 
